@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hidden Wealth DNA Analysis Premium</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+        body {
+            background-color: #080808; /* 더 깊은 블랙 */
+            color: #e0e0e0;
+            font-family: 'Pretendard', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .main-wrapper {
+            width: 100%;
+            max-width: 500px;
+            padding: 20px;
+            box-sizing: border-box;
+            padding-bottom: 140px;
+        }
+
+        /* 고급스러운 카드 스타일 (Dashboard Card) */
+        .dashboard-card {
+            background: linear-gradient(145deg, rgba(30,30,30,0.9), rgba(20,20,20,1));
+            border: 1px solid rgba(255, 215, 0, 0.15); /* 은은한 골드 테두리 */
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 카드 내부 헤더 */
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 10px;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .card-icon { color: #ff0055; font-size: 1.2rem; }
+
+        /* 그래프 설명 텍스트 (Analysis Note) */
+        .analysis-note {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: #ccc;
+            line-height: 1.5;
+            border-left: 3px solid #ff0055;
+        }
+
+        .analysis-note strong { color: #fff; font-weight: 600; }
+
+        /* 강조 텍스트 */
+        .gold-text { color: #FFD700; font-weight: bold; }
+        .red-text { color: #ff0055; font-weight: bold; }
+
+        /* 차트 컨테이너 */
+        .chart-box {
+            position: relative;
+            width: 100%;
+            height: auto;
+            min-height: 200px; /* 최소 높이 확보 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 퀴즈 UI */
+        .quiz-card {
+            background: rgba(25, 25, 25, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 20px;
+        }
+
+        .options-container button {
+            width: 100%;
+            padding: 16px;
+            margin-bottom: 12px;
+            background: rgba(40, 40, 40, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            color: #ddd;
+            text-align: left;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+        .options-container button:hover {
+            background: rgba(255, 0, 85, 0.15);
+            border-color: #ff0055;
+            color: #fff;
+            transform: translateX(5px);
+        }
+
+        /* 결과 페이지 헤더 */
+        .result-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .result-rank {
+            display: inline-block;
+            background: #ff0055;
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .result-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin: 0;
+            background: linear-gradient(90deg, #fff, #ccc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* 심층 분석 텍스트 */
+        .deep-text-box h3 {
+            color: #FFD700; /* 제목은 골드 */
+            font-size: 1.2rem;
+            margin-top: 30px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 5px;
+        }
+        .deep-text-box p {
+            color: #aaa;
+            line-height: 1.7;
+            font-size: 0.95rem;
+            text-align: justify;
+        }
+
+        /* 플로팅 버튼 */
+        .floating-save-btn {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 85%;
+            max-width: 450px;
+            padding: 18px;
+            background: linear-gradient(90deg, #111, #222);
+            border: 2px solid #ff0055;
+            color: #ff0055;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            z-index: 99999;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* 모달 */
+        #img-modal-box {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 100000;
+            overflow-y: auto;
+        }
+        #generated-img {
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid #333;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+        }
+    </style>
+</head>
+<body>
+
+    <div style="position: fixed; left: 20px; top: 50%; transform: translateY(-50%); z-index: 999; display: none;" id="left-ad">
+        <iframe src="https://coupa.ng/cliIwh" width="120" height="240" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" browsingtopics></iframe>
+    </div>
+    <div style="position: fixed; right: 20px; top: 50%; transform: translateY(-50%); z-index: 999; display: none;" id="right-ad">
+        <iframe src="https://coupa.ng/cliIyb" width="120" height="240" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" browsingtopics></iframe>
+    </div>
+    <script>
+        if(window.innerWidth > 1200) {
+            document.getElementById('left-ad').style.display = 'block';
+            document.getElementById('right-ad').style.display = 'block';
+        }
+    </script>
+
+    <div class="main-wrapper">
+        
+        <div style="text-align:center; margin-bottom:20px;">
+            <script src="https://ads-partners.coupang.com/g.js"></script>
+            <script>new PartnersCoupang.G({"id":934700,"trackingCode":"AF6743075","subId":null,"template":"carousel","width":"680","height":"140"});</script>
+        </div>
+
+        <div id="quiz-box" class="quiz-card">
+            <div style="display:flex; justify-content:space-between; margin-bottom:15px; color:#ff0055; font-size:0.9rem; font-weight:bold;">
+                <span>WEALTH DNA SCAN</span>
+                <span id="q-num">1 / 10</span>
+            </div>
+            <div style="background:#333; height:6px; border-radius:3px; margin-bottom:25px; overflow:hidden;">
+                <div id="progress" style="height:100%; background:linear-gradient(90deg, #ff0055, #ff5e00); width:10%;"></div>
+            </div>
+            <div id="question-container"></div>
+        </div>
+
+        <div id="result-box" style="display:none;">
+            <div id="full-capture-area" style="background:#080808; padding:10px;"> <div class="result-header">
+                    <span class="result-rank">V9.7 ULTRA ANALYSIS</span>
+                    <h1 class="result-title" id="result-title">Analyzing...</h1>
+                    <p style="color:#666; font-size:0.9rem; margin-top:5px;">당신의 무의식적 부의 그릇 크기</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-title"><span class="card-icon">🕸</span> Wealth Hexagon</div>
+                    </div>
+                    <div class="chart-box">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                    <div class="analysis-note">
+                        <strong>💡 해석:</strong> 육각형이 꽉 찰수록 <span class="gold-text">부자 마인드</span>에 가깝습니다. <br>
+                        당신은 특히 <strong>[실행력]</strong>과 <strong>[직관]</strong> 부분이 발달해 있군요.
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:15px; margin-bottom:25px;">
+                    <div class="dashboard-card" style="flex:1; margin-bottom:0; padding:15px;">
+                        <div style="text-align:center; font-weight:bold; font-size:0.9rem; margin-bottom:10px; color:#fff;">⚡ 잠재력</div>
+                        <div class="chart-box" style="min-height:120px;">
+                            <canvas id="doughnutChart"></canvas>
+                        </div>
+                        <div style="text-align:center; font-size:0.75rem; color:#aaa; margin-top:10px;">
+                            아직 쓰지 않은<br><span class="red-text">폭발적 가능성</span>
+                        </div>
+                    </div>
+                    <div class="dashboard-card" style="flex:1; margin-bottom:0; padding:15px;">
+                        <div style="text-align:center; font-weight:bold; font-size:0.9rem; margin-bottom:10px; color:#fff;">🔥 욕망</div>
+                        <div class="chart-box" style="min-height:120px;">
+                            <canvas id="polarChart"></canvas>
+                        </div>
+                        <div style="text-align:center; font-size:0.75rem; color:#aaa; margin-top:10px;">
+                            무의식이 원하는<br><span class="gold-text">진짜 목표</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-title"><span class="card-icon">📊</span> Core Competence</div>
+                    </div>
+                    <div class="chart-box" style="min-height:180px;">
+                        <canvas id="barChart"></canvas>
+                    </div>
+                    <div class="analysis-note">
+                        <strong>💡 해석:</strong> 당신이 돈을 벌 때 사용하는 주무기입니다.<br>
+                        남들보다 <strong>[통찰력]</strong> 점수가 압도적으로 높습니다.
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-title"><span class="card-icon">🆚</span> vs Top 1% Rich</div>
+                    </div>
+                    <div class="chart-box" style="min-height:100px;">
+                        <canvas id="hBarChart"></canvas>
+                    </div>
+                    <div class="analysis-note">
+                        <strong>💡 현실 자각:</strong> 상위 1% 부자들의 사고방식과 비교했을 때,<br>
+                        당신은 아직 <span class="red-text">과감함</span>이 20% 부족합니다.
+                    </div>
+                </div>
+
+                <div class="deep-text-box">
+                    <h3>01. 돈을 밀어내는 결정적 이유</h3>
+                    <p id="desc-1">당신은 표면적으로는 부자가 되고 싶어 하지만, 무의식 깊은 곳에서는 '책임지는 상황'을 극도로 피하고 싶어 합니다. 큰돈은 큰 책임과 함께 오는데, 당신의 뇌는 이를 '생존 위협'으로 간주하여 기회를 차단하고 있습니다.</p>
+
+                    <h3>02. 당신 안에 숨겨진 '머니 코드'</h3>
+                    <p id="desc-2">하지만 당신에게는 남들이 보지 못하는 '이면을 꿰뚫는 눈'이 있습니다. 이 능력은 남 밑에서 일할 때보다, 당신이 주도권을 쥐고 판을 짤 때 폭발적인 수익으로 연결될 수 있습니다.</p>
+
+                    <h3>03. V9.7 솔루션: 감각의 재설계</h3>
+                    <p id="desc-3">지금 당장 '아끼는 습관'을 버리고 '투자하는 감각'을 익히십시오. 100원을 아끼느라 1시간을 쓰는 가난한 습관을 버려야 합니다. 당신의 시간 가치를 시급 100만 원으로 설정하고 행동하십시오.</p>
+                </div>
+
+                <div style="text-align:center; margin-top:30px; margin-bottom:20px; color:#444; font-size:0.7rem;">
+                    Premium Analysis Engine V9.7 Ultra
+                </div>
+
+            </div> </div>
+
+        <div style="text-align:center; margin-top:20px;">
+            <script src="https://ads-partners.coupang.com/g.js"></script>
+            <script>new PartnersCoupang.G({"id":934700,"trackingCode":"AF6743075","subId":null,"template":"carousel","width":"680","height":"140"});</script>
+        </div>
+        <footer style="text-align:center; font-size:10px; color:#555; margin-top:10px;">
+            이 포스팅은 쿠팡 파트너스 활동의 일환으로,<br>이에 따른 일정액의 수수료를 제공받습니다.
+        </footer>
+
+    </div>
+
+    <button onclick="captureFullReport()" class="floating-save-btn" style="display:none;" id="save-btn">
+        📸 프리미엄 결과 리포트 저장
+    </button>
+
+    <div id="img-modal-box" onclick="this.style.display='none'">
+        <div style="text-align:center; padding-top:50px;">
+            <div style="background:#ff0055; color:#fff; display:inline-block; padding:8px 20px; border-radius:30px; font-weight:bold; margin-bottom:20px;">이미지를 꾹 눌러 저장하세요 👆</div>
+            <br>
+            <div id="modal-img-area"></div>
+        </div>
+    </div>
+
+    <script>
+        // 질문 데이터
+        const questions = [
+            { q: "100달러를 주웠다. 당신의 본능적인 첫 행동은?", a: ["친구들에게 한턱 낸다.", "비상금으로 숨겨둔다.", "투자 시드머니로 쓴다.", "주인을 찾아준다."] },
+            { q: "확실한 투자 정보라며 1,000만 원을 빌려달라는 절친.", a: ["거절한다.", "이자 받고 빌려준다.", "내가 직접 투자한다.", "그냥 준다."] },
+            { q: "뉴스에서 '경제 대공황' 보도 중. 당신의 생각은?", a: ["현금부터 챙겨야지.", "드디어 바겐세일 찬스다.", "남 이야기 같다.", "정부가 해결하겠지."] },
+            { q: "당신이 생각하는 진짜 '부자'란?", a: ["노동에서 해방된 사람.", "가격표 안 보는 사람.", "세상을 움직이는 사람.", "화목한 가정의 가장."] },
+            { q: "새로운 기술(AI, 코인 등)을 볼 때?", a: ["복잡해, 나중에 본다.", "관련 주식 찾는다.", "어떻게 써먹을지 연구한다.", "사기라고 의심한다."] },
+            { q: "일주일 휴가, 무엇을 할 것인가?", a: ["집에서 푹 쉰다.", "여행가서 힐링한다.", "성공한 사람을 만난다.", "새 사업 구상한다."] },
+            { q: "가장 두려운 상황은?", a: ["무시당하는 것.", "돈이 한 푼도 없는 것.", "평범하게 늙는 것.", "사람을 잃는 것."] },
+            { q: "사고 싶은 명품 시계, 돈이 부족하다면?", a: ["모을 때까지 참는다.", "할부로 지른다.", "비슷한 싼 걸 산다.", "돈 벌 방법을 찾는다."] },
+            { q: "친구의 성공 소식, 솔직한 심정은?", a: ["부럽다.", "재수 없다.", "축하한다.", "나도 할 수 있다."] },
+            { q: "돈이란 무엇인가?", a: ["방패.", "자유.", "점수판.", "필요악."] }
+        ];
+
+        let currentQ = 0;
+
+        function initQuiz() { showQuestion(); }
+
+        function showQuestion() {
+            const q = questions[currentQ];
+            document.getElementById('q-num').innerText = `${currentQ+1} / ${questions.length}`;
+            document.getElementById('progress').style.width = `${((currentQ+1)/questions.length)*100}%`;
+            
+            document.getElementById('question-container').innerHTML = `
+                <div style="font-size:1.1rem; color:#fff; font-weight:bold; margin-bottom:20px; line-height:1.5;">${q.q}</div>
+                <div class="options-container">
+                    ${q.a.map((opt, i) => `<button onclick="nextQuestion()">${opt}</button>`).join('')}
+                </div>
+            `;
+        }
+
+        function nextQuestion() {
+            currentQ++;
+            if(currentQ < questions.length) { showQuestion(); } else { showResult(); }
+        }
+
+        function showResult() {
+            document.getElementById('quiz-box').style.display = 'none';
+            document.getElementById('result-box').style.display = 'block';
+            document.getElementById('save-btn').style.display = 'flex';
+            
+            const types = ["자본주의 포식자 (Predator)", "전략적 승부사 (Strategist)", "잠재적 억만장자 (Hidden Rich)", "안전지향 관리자 (Guardian)"];
+            document.getElementById('result-title').innerText = types[Math.floor(Math.random() * types.length)];
+
+            renderCharts();
+        }
+
+        function renderCharts() {
+            // 그라데이션 생성 함수
+            function createGradient(ctx, color1, color2) {
+                const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+                gradient.addColorStop(0, color1);
+                gradient.addColorStop(1, color2);
+                return gradient;
+            }
+
+            const ctx1 = document.getElementById('radarChart').getContext('2d');
+            const gradientRadar = createGradient(ctx1, 'rgba(255, 0, 85, 0.7)', 'rgba(255, 0, 85, 0.1)');
+
+            new Chart(ctx1, {
+                type: 'radar',
+                data: {
+                    labels: ['직관', '실행력', '리스크', '인맥', '멘탈', '끈기'],
+                    datasets: [{
+                        label: '나의 능력치',
+                        data: [85, 90, 60, 75, 80, 70],
+                        backgroundColor: gradientRadar,
+                        borderColor: '#ff0055',
+                        borderWidth: 2,
+                        pointBackgroundColor: '#fff',
+                        pointBorderColor: '#ff0055'
+                    }]
+                },
+                options: {
+                    scales: {
+                        r: {
+                            angleLines: { color: 'rgba(255,255,255,0.1)' },
+                            grid: { color: 'rgba(255,255,255,0.05)' },
+                            pointLabels: { color: '#e0e0e0', font: {size: 11, family: 'Pretendard'} },
+                            ticks: { display: false, backdropColor: 'transparent' },
+                            suggestedMin: 0, suggestedMax: 100
+                        }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+
+            new Chart(document.getElementById('doughnutChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['사용 중', '봉인됨'],
+                    datasets: [{
+                        data: [35, 65],
+                        backgroundColor: ['#333', '#ff0055'],
+                        borderWidth: 0
+                    }]
+                },
+                options: { cutout: '75%', plugins: { legend: { display: false } } }
+            });
+
+            new Chart(document.getElementById('polarChart'), {
+                type: 'polarArea',
+                data: {
+                    labels: ['권력', '자유', '명예', '안정', '쾌락'],
+                    datasets: [{
+                        data: [20, 45, 15, 10, 10],
+                        backgroundColor: [
+                            'rgba(255, 215, 0, 0.7)', // Gold
+                            'rgba(255, 0, 85, 0.7)',  // Red
+                            '#333', '#444', '#555'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: { scales: { r: { display: false } }, plugins: { legend: { display: false } } }
+            });
+
+            new Chart(document.getElementById('barChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['정보수집', '협상력', '통찰력', '결단력'],
+                    datasets: [{
+                        data: [70, 50, 95, 65],
+                        backgroundColor: '#ff0055',
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    indexAxis: 'y', /* 가로형 막대그래프 변경 (모바일 가독성 UP) */
+                    scales: {
+                        x: { display:false, max: 100 },
+                        y: { ticks: { color: '#ccc', font: {size:12} }, grid: { display: false } }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+
+            new Chart(document.getElementById('hBarChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['Top 1% 평균', '나의 현재 수치'],
+                    datasets: [{
+                        data: [98, 45],
+                        backgroundColor: ['#FFD700', '#333'], /* 부자는 골드, 나는 다크 */
+                        borderRadius: 20,
+                        barThickness: 15
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    scales: { x: { display:false, max: 100 }, y: { ticks: { color: '#ccc' }, grid: { display: false } } },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        function captureFullReport() {
+            window.open("https://link.coupang.com/a/dvbdRZ", "_blank");
+
+            const element = document.getElementById("full-capture-area");
+            const modal = document.getElementById("img-modal-box");
+            const area = document.getElementById("modal-img-area");
+            
+            area.innerHTML = "<p style='color:white;'>이미지 생성 중...</p>";
+            modal.style.display = "block";
+
+            html2canvas(element, { 
+                backgroundColor: "#080808", 
+                scale: 2, 
+                useCORS: true 
+            }).then(canvas => {
+                const img = document.createElement("img");
+                img.src = canvas.toDataURL("image/png");
+                img.id = "generated-img";
+                area.innerHTML = "";
+                area.appendChild(img);
+            });
+        }
+
+        initQuiz();
+    </script>
+</body>
+</html>
